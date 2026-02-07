@@ -1,0 +1,59 @@
+graph TB
+    subgraph "Client Layer"
+        WebApp[Web Platform<br/>React + Voice API]
+        Desktop[Desktop Client<br/>Electron]
+        Mobile[Mobile App<br/>Future]
+    end
+
+    subgraph "API Gateway Layer"
+        Gateway[API Gateway / Load Balancer]
+        Auth[Authentication Service<br/>JWT / OAuth]
+    end
+
+    subgraph "Application Layer"
+        Backend[Backend Server<br/>Node.js + Express]
+        Cache[Redis Cache<br/>Query Results]
+        Queue[Message Queue<br/>RabbitMQ]
+    end
+
+    subgraph "AI & Integration Layer"
+        Claude[Claude API<br/>Sonnet 4.5]
+        VoiceProc[Voice Processing<br/>Speech Recognition]
+        NLP[Query Analyzer<br/>Frame Detection]
+    end
+
+    subgraph "External Services"
+        JIRA[JIRA API<br/>Incident/Change/Problem]
+        Confluence[Confluence API<br/>Knowledge Base]
+        Monitoring[Monitoring<br/>Prometheus/Grafana]
+    end
+
+    subgraph "Data Layer"
+        DB[(PostgreSQL<br/>Conversation History)]
+        FileStore[File Storage<br/>S3/MinIO]
+    end
+
+    WebApp --> Gateway
+    Desktop --> Gateway
+    Mobile --> Gateway
+    
+    Gateway --> Auth
+    Auth --> Backend
+    
+    Backend --> Cache
+    Backend --> Queue
+    Backend --> Claude
+    Backend --> VoiceProc
+    Backend --> NLP
+    Backend --> JIRA
+    Backend --> Confluence
+    Backend --> DB
+    Backend --> FileStore
+    Backend --> Monitoring
+
+    style WebApp fill:#00d4ff
+    style Desktop fill:#00d4ff
+    style Backend fill:#7c3aed
+    style Claude fill:#10b981
+    style JIRA fill:#f59e0b
+    style Confluence fill:#f59e0b
